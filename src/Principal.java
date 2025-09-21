@@ -1,6 +1,7 @@
 import Cliente.Cliente;
 import Funcionario.Funcionario;
 import Produto.Produto;
+import Venda.Venda;
 
 public class Principal {
     public static void main(String[] args) {
@@ -30,15 +31,18 @@ public class Principal {
 
         p1.exibirDetalhesProduto();
         p2.exibirDetalhesProduto();
-        System.out.println("-------------------\n\n");
-        p1.adicionarEstoque(300);
-        p2.adicionarEstoque(100);
-        System.out.println("\n---------------------\n\n");
-        p1.exibirDetalhesProduto();
-        p2.exibirDetalhesProduto();
-        p1.removerEstoque(30);
-        p2.removerEstoque(100);
-        System.out.println("\n\n---------------");
+
+        //iniciando uma venda
+
+        System.out.println("\n\n----------------Iniciando uma Venda----------------");
+        Venda venda1 = new Venda(cliente1);
+
+        venda1.adicionarProduto(p1,3);
+        venda1.adicionarProduto(p2,2);
+        venda1.finalizarVenda();
+
+        // --- VERIFICANDO O ESTOQUE FINAL ---
+        System.out.println("\n\n--- Estoque Final Pós-Venda ---");
         p1.exibirDetalhesProduto();
         p2.exibirDetalhesProduto();
 
